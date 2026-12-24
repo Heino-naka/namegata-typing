@@ -944,7 +944,7 @@ const T = {};
 ('きゃ:kya,きゅ:kyu,きょ:kyo,しゃ:sha|sya,しゅ:shu|syu,しょ:sho|syo,しぇ:she|sye,ちゃ:cha|tya|cya,ちゅ:chu|tyu|cyu,ちょ:cho|tyo|cyo,ちぇ:che|tye|cye,'+
  'にゃ:nya,にゅ:nyu,にょ:nyo,ひゃ:hya,ひゅ:hyu,ひょ:hyo,みゃ:mya,みゅ:myu,みょ:myo,りゃ:rya,りゅ:ryu,りょ:ryo,'+
  'ぎゃ:gya,ぎゅ:gyu,ぎょ:gyo,じゃ:ja|zya|jya,じゅ:ju|zyu|jyu,じょ:jo|zyo|jyo,じぇ:je|zye|jye,'+
- 'びゃ:bya,びゅ:byu,びょ:byo,ぴゃ:pya,ぴゅ:pyu,ぴょ:pyo,てぃ:thi,でぃ:dhi,ふぁ:fa,ふぃ:fi,ふぇ:fe,ふぉ:fo,うぃ:wi,うぇ:we'
+ 'びゃ:bya,びゅ:byu,びょ:byo,ぴゃ:pya,ぴゅ:pyu,ぴょ:pyo,てぃ:thi,でぃ:dhi,ふぁ:fa,ふぃ:fi,ふぇ:fe,ふぉ:fo,うぃ:wi,うぇ:we,ゔぃ:vi'
 ).split(',').forEach(p=>{const [k,v]=p.split(':');const a=v.split('|');
   // 「き」+「ゃ」のように わけて うっても OK
   for(const x of T[k[0]])for(const y of T[k[1]])a.push(x+y);T[k]=a});
