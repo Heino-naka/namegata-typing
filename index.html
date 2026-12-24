@@ -830,7 +830,7 @@ const WORDS = [
  {"k":"麻生運動場","r":"あそううんどうじょう","lv":3,"ic":"📍","rar":2,"go":"place","cat":"public","f":"体育館や、しばふの多目的グラウンドがある運動場。","id":225},
  {"k":"北浦運動場","r":"きたうらうんどうじょう","lv":3,"ic":"📍","rar":2,"go":"place","cat":"public","f":"サッカー場や野球場、テニスコート、体育館がそろった運動公園。","id":226},
  {"k":"玉造運動場","r":"たまつくりうんどうじょう","lv":3,"ic":"📍","rar":2,"go":"place","cat":"public","f":"","card":false,"id":227},
- {"k":"玉造B&G海洋センター","r":"たまつくりびーじーかいようせんたー","lv":3,"ic":"📍","rar":2,"go":"place","cat":"public","f":"","card":false,"id":228},
+ {"k":"玉造B&G海洋センター","r":"たまつくりB&Gかいようせんたー","lv":3,"ic":"📍","rar":2,"go":"place","cat":"public","f":"","card":false,"id":228},
  {"k":"なめがた地域医療センター","r":"なめがたちいきいりょうせんたー","lv":3,"ic":"📍","rar":2,"go":"place","cat":"public","f":"","card":false,"id":229},
  {"k":"環境美化センター","r":"かんきょうびかせんたー","lv":3,"ic":"📍","rar":1,"go":"place","cat":"public","f":"","card":false,"id":230},
  {"k":"白浜少年自然の家","r":"しらはましょうねんしぜんのいえ","lv":3,"ic":"📍","rar":2,"go":"place","cat":"public","f":"自然の中で、とまって学べる県の建物。","id":231},
@@ -852,7 +852,7 @@ const WORDS = [
  {"k":"仁王門","r":"におうもん","lv":1,"ic":"📍","rar":2,"go":"place","cat":"spot","f":"{西蓮寺|さいれんじ}にある門。国の重要文化財だよ。","id":247},
  {"k":"大イチョウ","r":"おおいちょう","lv":2,"ic":"📍","rar":3,"go":"creature","cat":"spot","f":"{西蓮寺|さいれんじ}にある、{樹齢|じゅれい}1000年をこえる大きなイチョウの木。県の天然記念物だよ。","id":248},
  {"k":"折本良平","r":"おりもとりょうへい","lv":2,"ic":"📍","rar":2,"go":"thing","cat":"lake","f":"帆引き船を考え出した人。{霞ヶ浦|かすみがうら}の漁を大きく変えたと、語りつがれているよ。","id":249},
- {"k":"芹沢鴨","r":"せりざわかも","lv":2,"ic":"📍","rar":2,"go":"thing","cat":"spot","f":"新選組のはじめの局長の一人。{芹沢|せりざわ}のあたりの生まれと、伝わっているよ。","id":250},
+ {"k":"芹沢鴨","r":"せりざわかも","lv":2,"ic":"📍","rar":2,"go":"thing","cat":"spot","f":"新選組のはじめの局長の一人。{芹沢|せりさわ}のあたりの生まれと、伝わっているよ。","id":250},
  {"k":"なめがた","r":"なめがた","lv":1,"ic":"📍","rar":1,"go":"town","cat":"say","f":"","card":false,"id":251},
  {"k":"二つの湖","r":"ふたつのみずうみ","lv":2,"ic":"📍","rar":1,"go":"thing","cat":"say","f":"","card":false,"id":252},
  {"k":"湖とおいものまち","r":"みずうみとおいものまち","lv":3,"ic":"📍","rar":2,"go":"thing","cat":"say","f":"","card":false,"id":253},
@@ -956,7 +956,7 @@ function makeUnits(kana){
     const two=s.substr(i,2);
     if(two.length===2&&T[two]&&'ぁぃぅぇぉゃゅょ'.includes(two[1])){u.push({k:two,c:T[two].slice()});i++;continue}
     if(s[i]==='っ'||s[i]==='ん'){u.push({k:s[i],c:[]});continue}
-    if(/[0-9?？!！]/.test(s[i])){const d=s[i]==='？'?'?':s[i]==='！'?'!':s[i];u.push({k:s[i],c:[d],up:true});continue} // 数字と ？（？は Shift+/）
+    if(/[0-9?？!！&]/.test(s[i])){const d=s[i]==='？'?'?':s[i]==='！'?'!':s[i];u.push({k:s[i],c:[d],up:true});continue} // 数字と ？（？は Shift+/）
     if(/[A-Z]/.test(s[i])){u.push({k:s[i],c:[s[i]],up:true});continue} // 大もじ＝Shiftを おして うつ
     if(!T[s[i]]) throw new Error('ローマ字がない文字: '+s[i]+' in '+kana);
     u.push({k:s[i],c:T[s[i]].slice()});
@@ -1378,7 +1378,7 @@ function flash(t,c){const f=$('flash');f.textContent=t;f.style.color=c||'var(--o
 function handleChar(ch){
   if(state!=='play') return;
   ch=ch.replace(/[\uff01-\uff5e]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/ー/,'-');
-  if(!/^[a-zA-Z0-9?!\-]$/.test(ch)) return;
+  if(!/^[a-zA-Z0-9?!&\-]$/.test(ch)) return;
   if(press(G.m,ch)){
     G.score+=keyPoint(G.combo,G.lv); G.combo++; G.ok++; G.maxCombo=Math.max(G.maxCombo,G.combo); SE.key(G.combo); if(!G.practice&&[10,25,50,100,150,200].includes(G.combo)) setTimeout(()=>SE.combo(),60);
     if(isDone(G.m)){
@@ -1418,6 +1418,7 @@ document.addEventListener('keydown',e=>{
   else if(c==='Slash'&&e.shiftKey) ch='?';
   else if(/^(Digit|Numpad)[0-9]$/.test(c)&&!e.shiftKey) ch=c[c.length-1];
   else if(c==='Digit1'&&e.shiftKey) ch='!';
+  else if(c==='Digit6'&&e.shiftKey) ch='&'; // 日本語キーボードの「&」は Shift+6
   else if(!e.isComposing&&e.key!=='Process'&&e.keyCode!==229&&e.key&&e.key.length===1) ch=e.key;
   if(ch){if(IS_TOUCH){IS_TOUCH=false;$('hid').blur()} e.preventDefault(); kdAt=performance.now(); handleChar(ch); $('hid').value=''}
 });
